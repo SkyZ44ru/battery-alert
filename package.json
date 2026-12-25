@@ -1,0 +1,74 @@
+{
+  "name": "battery-alert",
+  "version": "1.0.0",
+  "description": "Battery monitor for wireless peripherals with loud sound and on-screen low-battery warnings",
+  "author": "Battery Alert contributors",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "prestart": "node scripts/build-batteries.js",
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "predist": "node scripts/build-batteries.js",
+    "dist": "electron-builder",
+    "installer": "node scripts/build-installer.js",
+    "store": "node scripts/build-store.js",
+    "store:test": "node scripts/build-store.js --test"
+  },
+  "overrides": {
+    "electron-updater": {
+      "semver": "^7.8.6"
+    }
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0",
+    "electron-updater": "^6.8.11",
+    "node-hid": "^3.1.2"
+  },
+  "devDependencies": {
+    "electron": "^45.2.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.batteryalert.windows",
+    "productName": "Battery Alert",
+    "asar": false,
+    "npmRebuild": false,
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "!**/node_modules/node-hid/hidapi/**",
+      "!**/node_modules/node-hid/src/**",
+      "!**/node_modules/node-hid/prebuilds/!(HID-win32-x64)/**"
+    ],
+    "afterPack": "scripts/after-pack.js",
+    "electronLanguages": [
+      "en-US",
+      "es",
+      "es-419",
+      "zh-CN",
+      "zh-TW",
+      "he",
+      "pt-BR",
+      "pt-PT",
+      "ru"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "artifactName": "Battery-Alert-Setup-${version}.${ext}",
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Battery Alert"
+    }
+  },
+  "allowScripts": {
+    "electron@45.2.1": true,
+    "node-hid@3.3.0": true
+  }
+}
